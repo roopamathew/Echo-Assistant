@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Echo Assistant</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: #0f172a;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.06);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            width: 360px;
+        }
+
+        button {
+            padding: 12px 25px;
+            border-radius: 30px;
+            border: none;
+            background: #3b82f6;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        #status {
+            margin: 20px 0;
+            color: #cbd5e1;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>🎤 Echo Assistant</h1>
+    <p id="status">Click start and say: "Echo open Netflix"</p>
+    <button onclick="startListening()">Start Listening</button>
+</div>
+
+<script>
+
+// SPEAK FUNCTION (Echo voice response)
+function speak(text) {
+    const speech = new SpeechSynthesisUtterance(text);
+    speech.lang = "en-US";
+    speech.rate = 1;
+    window.speechSynthesis.speak(speech);
+}
+
+function startListening() {
+
+    const SpeechRecognition =
+        window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    const recognition = new SpeechRecognition();
+
+    recognition.continuous = true;
+    recognition.lang = "en-US";
+
+    document.getElementById("status").innerText =
+        "Listening... Say: Echo open Netflix";
+
+    recognition.onresult = function(event) {
+
+        let command =
+            event.results[event.results.length - 1][0].transcript.toLowerCase();
+
+        document.getElementById("status").innerText =
+            "You said: " + command;
+
+        // CHECK WAKE WORD
+        if (!command.includes("echo")) {
+            return; // ignore if Echo not said
+        }
+
+        // OPEN NETFLIX
+        if (command.includes("open netflix")) {
+            speak("Opening Netflix");
+            setTimeout(() => {
+                window.location.href = "https://www.netflix.com";
+            }, 1200);
+        }
+
+        // OPEN YOUTUBE
+        else if (command.includes("open youtube")) {
+            speak("Opening YouTube");
+            setTimeout(() => {
+                window.location.href = "https://www.youtube.com";
+            }, 1200);
+        }
+
+        // OPEN PRIME
+        else if (command.includes("open prime")) {
+            speak("Opening Prime Video");
+            setTimeout(() => {
+                window.location.href = "https://www.primevideo.com";
+            }, 1200);
+        }
+
+        // OPEN HOTSTAR
+        else if (command.includes("open hotstar")) {
+            speak("Opening Disney Hotstar");
+            setTimeout(() => {
+                window.location.href = "https://www.hotstar.com";
+            }, 1200);
+        }
+
+        // OPEN GOOGLE
+        else if (command.includes("open google")) {
+            speak("Opening Google");
+            setTimeout(() => {
+                window.location.href = "https://www.google.com";
+            }, 1200);
+        }
+    };
+
+    recognition.start();
+}
+</script>
+
+</body>
+</html>
+
